@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS user_management;
+USE user_management;
+
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    status VARCHAR(20),
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (username, password, email, phone, status, create_time, update_time)
+VALUES
+('user1', '123456', 'user1@lab.com', '12300000000', 'active', NOW(), NOW()),
+('user2', '123456', 'user2@lab.com', '12300000000', 'inactive', NOW(), NOW()),
+('admin', 'admin123', 'admin@example.com', '1112233445', 'active', NOW(), NOW());

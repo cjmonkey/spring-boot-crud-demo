@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mapper namespace="com.example.demo.mapper.UserMapper">
+
+    <!-- 注解方式的 SQL -->
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users(username, password, email, phone, status)
+        VALUES(#{username}, #{password}, #{email}, #{phone}, #{status})
+    </insert>
+
+    <select id="findById" resultType="com.example.demo.model.User">
+        SELECT * FROM users WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultType="com.example.demo.model.User">
+        SELECT * FROM users
+    </select>
+
+    <update id="updateUser">
+        UPDATE users
+        SET username=#{username}, password=#{password}, email=#{email}, phone=#{phone}, status=#{status}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteUser">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+    <!-- XML 映射方式查询：通过 username 查找用户 -->
+    <select id="findByUsername" resultType="com.example.demo.model.User">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+</mapper>
